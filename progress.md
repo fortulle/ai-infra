@@ -1,0 +1,41 @@
+# Progress: AI Infra Architecture Optimization
+
+## 2026-07-10
+- Loaded the explicitly requested `using-superpowers` workflow.
+- Loaded brainstorming, planning-with-files, DOCX, and documents workflows.
+- Confirmed the source DOCX exists and is readable.
+- Confirmed the isolated work directory did not previously exist.
+- Recorded hash baselines for the previous architecture and planning files.
+- Created this isolated task directory and planning files.
+- Attempted the packaged DOCX renderer with PDF emission; it timed out after 120 seconds and produced no render files.
+- Confirmed no LibreOffice process was left running.
+- Confirmed `pandoc` is unavailable and located the bundled DOCX unpack/validation helpers.
+- The bundled unpacker failed on a missing `defusedxml` dependency.
+- Verified that `python-docx`, `lxml`, and PIL are available in the configured runtime; switched to those read-only extraction paths without installing packages.
+- Added and ran a read-only DOCX extractor inside the isolated folder.
+- Extracted all source text plus structural metadata; confirmed the document has no tables, images, comments, or tracked changes.
+- Recorded the document's coordinator, QP, IPC/MR, concurrency, long-prompt, and fallback proposals, plus contradictions requiring correction.
+- Copied the source into the isolated review folder under an ASCII filename.
+- Converted the copy successfully to a non-empty PDF using a direct LibreOffice call with an isolated user profile.
+- Located the bundled Poppler renderer for page-image generation.
+- Rendered the source PDF into 4 page PNGs; the DOCX's stored 2-page count is stale.
+- Inspected source page 1 at original resolution and recorded layout findings.
+- Inspected source pages 2 and 3 at original resolution; recorded pagination, whitespace, hierarchy, density, and missing-visual issues.
+- Inspected source page 4 and confirmed severe pagination inefficiency.
+- Read the previous architecture in full as a read-only reference and identified what is already covered versus what the DOCX genuinely adds.
+- Completed source/evidence mapping and advanced to architecture-option comparison.
+- Presented three approaches and recommended the bounded-delta design.
+- User approved the sequence: complete Scheme A first, then Scheme C.
+- Loaded the current DOCX design preset, header, creation, and render-verification guidance.
+- Created separate A/C output directories plus an implementation plan and immutable-file hash baseline.
+- Authored Scheme A architecture content and generated topology/state-machine visuals.
+- Generated the Scheme A DOCX using the decision-memo preset.
+- Diagnosed packaged-renderer failure as a non-ASCII path handling issue; confirmed DOCX structure is valid and added a controlled ASCII-temp render wrapper.
+- Rendered Scheme A three times while correcting list restart and table-row pagination behavior.
+- Inspected all 12 pages of the final Scheme A render at original resolution; no clipping, overlap, broken rows, or bad numbering remains.
+- Authored Scheme C as a separately gated experimental alternative with A-Control, C0-C6 gates, rollback boundaries, source-to-decision mapping, and an explicit A-first execution order.
+- Generated and iterated the Scheme C DOCX until the final render converged to 13 pages.
+- Inspected every Scheme C page at original resolution; the final first 12 pages are byte-identical to the inspected prior render and the changed final page was inspected separately.
+- Added a repeatable deliverable verifier covering DOCX package integrity, Letter geometry, margins, embedded media, placeholders, required content, table geometry, repeat headers, row splitting, real Word numbering, render count/dimensions, prior-file hashes, and source hash.
+- Final verification passed: Scheme A is 12 pages and Scheme C is 13 pages; both have 8 tables and 2 embedded images, all four prior files match their baseline hashes, and the source DOCX hash is unchanged.
+- Task complete; only the two final DOCX deliverables will be handed off.
